@@ -2,20 +2,22 @@
 
 ```mermaid
 flowchart TB
-  Swedish bank -->|SEK| Abroad bank[Abroad bank with non Swedish IBAN]
-``` 
-- Swedish bank will take abroad transfer fees X
+  SwedishBank["Swedish bank"] -->|SEK| AbroadBank["Abroad bank with non-Swedish IBAN"]
+```
+- Swedish bank will take abroad transfer fees <span class="ineffective">X</span>
+
 ```mermaid
 flowchart TB
-  Swedish bank -->|EUR| abroad[Abroad bank with non Swedish IBAN]
-``` 
-- Swedish bank will take currency conversion fees X
+  SwedishBank["Swedish bank"] -->|EUR| AbroadBank["Abroad bank with non-Swedish IBAN"]
+```
+- Swedish bank will take currency conversion fees <span class="ineffective">X</span>
+
 ```mermaid
 flowchart TB
   SwedishBank["Swedish bank"] -->|SEK| CreditCard["Credit card"]
   CreditCard --> Revolut["Revolut bank*"]
-``` 
-- (BEST WAY*) No abroad transfer fees, No currency conversion fees. SEK paid via card to Revolut bank, currency converted inside Revolut bank. Only small mark up fees in the currency conversion within Revolut.
+```
+- **(BEST WAY)** No abroad transfer fees and no currency conversion fees. Pay SEK by card to Revolut, then let Revolut convert it to EUR inside the account. There may be a small mark-up in the Revolut conversion.
 
 ## Revolut?
 

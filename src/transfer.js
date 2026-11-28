@@ -51,7 +51,7 @@ const routeGuidance = Object.fromEntries(
     content
   ])
 );
-const markdown = new MarkdownIt({ html: false, linkify: true });
+const markdown = new MarkdownIt({ html: true, linkify: true });
 const defaultFenceRenderer = markdown.renderer.rules.fence;
 markdown.renderer.rules.fence = (tokens, index, options, env, renderer) => {
   const token = tokens[index];
@@ -126,7 +126,12 @@ function updateTip() {
 
   const routeKey = `${from.code}-${to.code}`;
   const currencyPairKey = `${from.currency}-${to.currency}`;
-  const routeMarkdown = routeGuidance[routeKey] ?? routeGuidance[currencyPairKey];
+  const reverseCurrencyPairKey = `${to.currency}-${from.currency}`;
+  const routeMarkdown =
+    routeGuidance[routeKey] ??
+    routeGuidance[currencyPairKey] ??
+    routeGuidance[reverseCurrencyPairKey] ??
+    routeGuidance.GENERAL;
   tipText.textContent = tip;
   routeContent.dataset.route = routeKey;
   routeContent.innerHTML = routeMarkdown ? markdown.render(routeMarkdown) : "";

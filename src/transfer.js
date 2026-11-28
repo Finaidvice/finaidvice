@@ -41,14 +41,13 @@ const shareMenu = document.getElementById("shareMenu");
 const shareStatus = document.getElementById("shareStatus");
 
 const routeGuidanceFiles = import.meta.glob("../content/routes/*.md", {
-  eager: true,
   query: "?raw",
   import: "default"
 });
 const routeGuidance = Object.fromEntries(
-  Object.entries(routeGuidanceFiles).map(([path, content]) => [
+  Object.entries(routeGuidanceFiles).map(([path, load]) => [
     path.slice(path.lastIndexOf("/") + 1).replace(/\.md$/, ""),
-    content
+    load
   ])
 );
 const markdown = new MarkdownIt({ html: true, linkify: true });
@@ -65,6 +64,7 @@ markdown.renderer.rules.fence = (tokens, index, options, env, renderer) => {
 
 let diagramRenderId = 0;
 let mermaidPromise;
+let routeUpdateId = 0;
 
 function loadMermaid() {
   if (!mermaidPromise) {
@@ -110,7 +110,8 @@ function fillSelect(select, selectedCode) {
   });
 }
 
-function updateTip() {
+async function updateTip() {
+  const updateId = ++routeUpdateId;
   const from = countries.find((country) => country.code === fromSelect.value);
   const to = countries.find((country) => country.code === toSelect.value);
   if (!from || !to) return;
@@ -126,19 +127,33 @@ function updateTip() {
 
   const routeKey = `${from.code}-${to.code}`;
   const currencyPairKey = `${from.currency}-${to.currency}`;
-  const reverseCurrencyPairKey = `${to.currency}-${from.currency}`;
-  const routeMarkdown =
+  const loadRouteMarkdown =
     routeGuidance[routeKey] ??
     routeGuidance[currencyPairKey] ??
-    routeGuidance[reverseCurrencyPairKey] ??
     routeGuidance.GENERAL;
   tipText.textContent = tip;
   routeContent.dataset.route = routeKey;
+  routeContent.hidden = true;
+  shareStatus.textContent = "";
+  updateShareLinks(from, to, tip);
+
+  let routeMarkdown;
+  try {
+    routeMarkdown = loadRouteMarkdown ? await loadRouteMarkdown() : "";
+  } catch (error) {
+    if (updateId !== routeUpdateId) return;
+
+    console.error(`Could not load guidance for the ${routeKey} route.`, error);
+    routeContent.textContent = "The route guidance could not be loaded. Please try again.";
+    routeContent.hidden = false;
+    return;
+  }
+
+  if (updateId !== routeUpdateId) return;
+
   routeContent.innerHTML = routeMarkdown ? markdown.render(routeMarkdown) : "";
   routeContent.hidden = !routeMarkdown;
   renderRouteDiagrams(routeKey);
-  shareStatus.textContent = "";
-  updateShareLinks(from, to, tip);
 }
 
 function updateShareLinks(from, to, tip) {

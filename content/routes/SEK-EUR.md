@@ -12,8 +12,8 @@ flowchart TB
 - Swedish bank will take currency conversion fees X
 ```mermaid
 flowchart TB
-  Swedish bank -->|SEK| credit card[credit card]
-  credit card[credit card] --> [Revolut bank*]
+  SwedishBank["Swedish bank"] -->|SEK| CreditCard["Credit card"]
+  CreditCard --> Revolut["Revolut bank*"]
 ``` 
 - (BEST WAY*) No abroad transfer fees, No currency conversion fees. SEK paid via card to Revolut bank, currency converted inside Revolut bank. Only small mark up fees in the currency conversion within Revolut.
 

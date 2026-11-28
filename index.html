@@ -285,7 +285,7 @@
     main { flex: 1; padding: 4px 0 20px; }
     .brand { display: inline-block; margin: 0 0 28px; padding: 0; color: #111; font-size: clamp(18px, 2vw, 24px); font-weight: 600; letter-spacing: -.04em; text-decoration: none; }
     .brand::before, .brand::after { display: none; }
-    .workspace { display: grid; width: min(100%, 840px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(36px, 7vw, 90px); margin: 4px auto 0; }
+    .workspace { display: grid; width: min(100%, 1080px); grid-template-columns: minmax(0, 1.1fr) minmax(240px, .9fr); align-items: start; gap: clamp(42px, 7vw, 100px); margin: 30px auto 0; }
     .share-area { min-width: 0; color: #111; }
     .feature-heading { margin: 0 0 22px; color: #111; font-size: clamp(25px, 3vw, 34px); font-weight: 600; }
     .feature-toggle { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 10px 18px; border: 1px solid #b9deef; border-radius: 8px; background: #e4f4fc; box-shadow: 0 2px 6px rgba(42, 119, 158, .12); color: #18394a; text-align: center; font: inherit; font-size: clamp(16px, 1.9vw, 20px); font-weight: 700; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
@@ -317,6 +317,21 @@
     .function-option:hover::after, .function-option:focus-visible::after { transform: translate(2px, -50%) rotate(45deg); }
     .function-option:active { transform: translateY(0); }
     #menuStatus { display: none; }
+    .headline-panel { max-width: 620px; }
+    .dialogue-title { max-width: 620px; margin: 0; color: #111; font-size: clamp(40px, 5.2vw, 66px); font-weight: 700; letter-spacing: -.055em; line-height: 1.02; }
+    .dialogue-kicker { margin: 0 0 14px; color: #71558a; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .dialogue-intro { max-width: 610px; margin: 0 0 22px; color: #444; font-size: clamp(16px, 1.7vw, 19px); line-height: 1.65; }
+    .route-callout { padding: 20px 22px; border-top: 1px solid #d8c8e8; border-bottom: 1px solid #d8c8e8; }
+    .route-callout-label { margin: 0 0 7px; color: #71558a; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .route-callout h3 { margin: 0 0 16px; color: #111; font-size: 20px; font-weight: 700; }
+    .route-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+    .route-steps li { color: #333; font-size: 14px; line-height: 1.5; }
+    .route-steps span { display: block; margin-bottom: 5px; color: #9654d8; font-size: 12px; font-weight: 700; }
+    .dialogue-caveat { margin: 16px 0 0; color: #555; font-size: 13px; line-height: 1.6; }
+    .share-lower { display: grid; width: min(100%, 1080px); grid-template-columns: minmax(240px, .75fr) minmax(0, 1.25fr); align-items: start; gap: clamp(42px, 7vw, 100px); margin: 24px auto 40px; }
+    .share-lower .share-area { grid-column: 1; text-align: center; }
+    .share-lower .share-toggle { margin-inline: auto; }
+    .share-context { max-width: 680px; }
     .tool-card { border-color: #ddd; background: #fff; color: #111; }
     .tool-head, .tool-body { color: inherit; }
     .tool-kicker, .route-label, .select-wrap label, h2, .result-topline, .route-result p { color: #111; }
@@ -332,15 +347,26 @@
     .copyright-note, .education-note { color: #222; }
     .copyright-note { margin-left: 0; }
     .education-note { margin-right: 0; }
-    .wave-container { position: relative; z-index: 0; flex: 0 0 76px; height: 76px; overflow: hidden; pointer-events: none; }
+    .wave-container { position: relative; z-index: 0; flex: 0 0 76px; width: 100vw; height: 76px; margin: 58px 0 0 calc(50% - 50vw); overflow: hidden; pointer-events: none; }
     @media (max-width: 650px) {
       .site-header { height: 165px; }
       .brand { margin-bottom: 24px; }
-      .workspace { grid-template-columns: 1fr; gap: 32px; margin-top: 4px; }
-      .share-area { transform: none; text-align: center; }
-      .function-panel { display: grid; width: 100%; justify-items: center; padding-left: 0; text-align: center; }
+      .workspace { grid-template-columns: 1fr; gap: 24px; margin-top: 20px; }
+      .headline-panel { max-width: 560px; }
+      .dialogue-title { font-size: clamp(38px, 10vw, 50px); }
+      .function-panel { display: grid; width: 100%; justify-items: start; padding-left: 0; text-align: left; }
       .function-menu { width: min(100%, 430px); text-align: left; }
-      .wave-container { height: 58px; }
+      .route-callout { padding: 18px 0; }
+      .route-steps { grid-template-columns: 1fr; gap: 12px; }
+      .route-steps li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: baseline; }
+      .route-steps span { margin: 0; }
+      .share-lower { grid-template-columns: 1fr; gap: 26px; margin-top: 16px; }
+      .share-lower .share-area { grid-column: 1; }
+      .share-lower .share-area { text-align: left; }
+      .share-lower .share-toggle { margin-inline: 0; }
+      .share-context { width: 100%; }
+      .share-hint { margin-left: 0; }
+      .wave-container { flex-basis: 58px; height: 58px; margin-top: 52px; }
       main { padding-bottom: 20px; }
       footer { flex-direction: column; padding: 14px 0 18px; }
     }
@@ -355,10 +381,35 @@
   <main id="top" class="shell">
     <a class="brand" href="#top" aria-label="Finaidvice home">Finaidvice</a>
     <section class="workspace" aria-label="Financial tools">
+      <section class="headline-panel" aria-labelledby="dialogueTitle">
+        <h1 class="dialogue-title" id="dialogueTitle">Find a smarter route for your money.</h1>
+      </section>
+      <aside class="function-panel">
+        <button class="function-toggle" id="functionToggle" type="button" aria-expanded="false" aria-controls="functionMenu">
+          <span>Financial function</span>
+        </button>
+        <div id="functionMenu" aria-label="Available financial functions"></div>
+      </aside>
+    </section>
+
+    <div class="wave-container" aria-hidden="true">
+      <div class="wave wave-one">
+        <svg viewBox="0 0 2880 120" preserveAspectRatio="none">
+          <path d="M0 55 Q180 5 360 55 T720 55 T1080 55 T1440 55 T1800 55 T2160 55 T2520 55 T2880 55" fill="none" stroke="#E8C900" stroke-width="5"/>
+        </svg>
+      </div>
+      <div class="wave wave-two">
+        <svg viewBox="0 0 2880 120" preserveAspectRatio="none">
+          <path d="M0 75 Q180 25 360 75 T720 75 T1080 75 T1440 75 T1800 75 T2160 75 T2520 75 T2880 75" fill="none" stroke="#9654D8" stroke-width="5"/>
+        </svg>
+      </div>
+    </div>
+
+    <section class="share-lower" aria-label="Share Finaidvice">
       <section class="share-area" aria-labelledby="shareHeading">
-        <h1 class="feature-heading" id="shareHeading">
+        <h2 class="feature-heading" id="shareHeading">
           <button class="feature-toggle share-toggle" id="shareToggle" type="button" aria-expanded="false" aria-controls="shareActions">Share</button>
-        </h1>
+        </h2>
         <p class="share-hint">Share this website to family or a friend<br>Copy link<br>Share on all social medias</p>
         <div class="share-actions" id="shareActions" hidden>
           <button class="share-action" type="button" id="nativeShare">Share this website to family or a friend</button>
@@ -372,28 +423,23 @@
           <div class="status" id="shareStatus" role="status" aria-live="polite"></div>
         </div>
       </section>
-      <aside class="function-panel">
-        <button class="function-toggle" id="functionToggle" type="button" aria-expanded="false" aria-controls="functionMenu">
-          <span>Financial function</span>
-        </button>
-        <div id="functionMenu" aria-label="Available financial functions"></div>
-      </aside>
+      <section class="share-context" aria-label="Transfer guidance">
+        <p class="dialogue-kicker">International transfers, made clearer</p>
+        <p class="dialogue-intro">A low transfer fee can still hide a costly exchange rate. Compare how you fund a transfer, where your money is converted, and exactly how much arrives.</p>
+        <div class="route-callout">
+          <p class="route-callout-label">A SEK to EUR route worth comparing</p>
+          <h3>Keep the conversion in your hands.</h3>
+          <ol class="route-steps">
+            <li><span>01</span>Fund an account with SEK.</li>
+            <li><span>02</span>Compare the in-account SEK-to-EUR conversion.</li>
+            <li><span>03</span>Send EUR to the recipient.</li>
+          </ol>
+        </div>
+        <p class="dialogue-caveat">For example, compare paying SEK by card to Revolut and converting there before sending EUR. Check for card fees and any conversion markup; compare the final amount received before you confirm.</p>
+      </section>
     </section>
-
   </main>
 
-  <div class="wave-container" aria-hidden="true">
-    <div class="wave wave-one">
-      <svg viewBox="0 0 2880 120" preserveAspectRatio="none">
-        <path d="M0 55 Q180 5 360 55 T720 55 T1080 55 T1440 55 T1800 55 T2160 55 T2520 55 T2880 55" fill="none" stroke="#E8C900" stroke-width="5"/>
-      </svg>
-    </div>
-    <div class="wave wave-two">
-      <svg viewBox="0 0 2880 120" preserveAspectRatio="none">
-        <path d="M0 75 Q180 25 360 75 T720 75 T1080 75 T1440 75 T1800 75 T2160 75 T2520 75 T2880 75" fill="none" stroke="#9654D8" stroke-width="5"/>
-      </svg>
-    </div>
-  </div>
   <footer class="shell">
     <p class="copyright-note">© <span id="year"></span> Finaidvice. Make informed choices, at your own pace.</p>
     <p class="education-note">Educational information only; not financial advice.</p>
